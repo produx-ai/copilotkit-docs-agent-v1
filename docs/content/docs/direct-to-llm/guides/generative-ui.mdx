@@ -11,7 +11,7 @@ import UseClientCalloutSnippet from "@/snippets/use-client-callout.mdx";
 When a user interacts with your Copilot, you may want to render a custom UI component. The new hooks [`useRenderToolCall`](/reference/hooks/useRenderToolCall), [`useFrontendTool`](/reference/hooks/useFrontendTool), and [`useHumanInTheLoop`](/reference/hooks/useHumanInTheLoop) allow you to give the LLM the
 option to render your custom component through the `render` property.
 
-<Tabs groupId="gen-ui-type" items={['Render a component', 'Fetch data & render', 'renderAndWaitForResponse (HITL)', 'Render strings', 'Catch all renders']}>
+<Tabs groupId="gen-ui-type" items={['Render a component', 'Fetch data & render', 'Human in the Loop', 'Render strings', 'Catch all renders']}>
 
   <Tab value="Render a component">
     [`useRenderToolCall`](/reference/hooks/useRenderToolCall) can be used with a `render` function to display information or UI elements within the chat.
@@ -127,11 +127,16 @@ option to render your custom component through the `render` property.
 
   </Tab>
 
-  <Tab value="renderAndWaitForResponse (HITL)">
-    The `render` method with [`useHumanInTheLoop`](/reference/hooks/useHumanInTheLoop) allows for returning values asynchronously from the render function.
+  <Tab value="Human in the Loop">
+    The [`useHumanInTheLoop`](/reference/hooks/useHumanInTheLoop) hook allows for returning values asynchronously from the render function.
 
     This is great for Human-in-the-Loop flows, where the AI assistant can prompt the end-user with a choice (rendered inside the chat UI),
     and the user can make the choice by pressing a button in the chat UI.
+
+    <Callout type="info">
+      **Note**: For backwards compatibility, you can also use `renderAndWaitForResponse` property directly in `useFrontendTool`, 
+      but `useHumanInTheLoop` is the recommended approach for HITL workflows.
+    </Callout>
 
     ```tsx
     "use client" // only necessary if you are using Next.js with the App Router. // [!code highlight]
